@@ -62,3 +62,10 @@ Exported names: ``Packet``, ``ReadRequestPacket``, ``WriteRequestPacket``,
 ``decode`` raises ``ValueError`` for malformed input and ``TypeError`` for
 non-bytes input.  ``encode`` raises ``TypeError`` for objects that are not
 one of the packet classes above.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
